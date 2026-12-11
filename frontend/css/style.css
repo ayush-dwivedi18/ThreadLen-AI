@@ -1,0 +1,94 @@
+/* ThreadLen AI - Cyber Forensic Dashboard Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #030712;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* OpenStreetMap Cyber Dark Matrix Filter */
+.cyber-dark-tiles {
+  filter: brightness(0.65) invert(1) contrast(2.5) hue-rotate(200deg) saturate(0.25) !important;
+}
+
+/* Leaflet Map Custom Cyber Theme */
+.leaflet-container {
+  background-color: #020617 !important;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #06b6d4 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.3) !important;
+}
+.leaflet-popup-tip {
+  background-color: #0f172a !important;
+}
+
+/* Map Pulse Markers */
+.cyber-pulse-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+.cyber-pulse-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 5px;
+  left: 5px;
+  border-radius: 50%;
+}
+.cyber-pulse-wave {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  animation: cyberPulse 2s infinite ease-out;
+}
+
+@keyframes cyberPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* XAI Highlighted Tokens */
+.xai-highlight {
+  background-color: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border-bottom: 2px solid #ef4444;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  display: inline-block;
+}

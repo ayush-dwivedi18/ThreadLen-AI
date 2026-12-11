@@ -1,0 +1,19 @@
+Received: from mail.aicte-indla.org (unknown [194.26.29.112])
+    by mx.institutional-gateway.edu with ESMTP id 89214;
+    Sat, 29 Aug 2026 23:30:15 +0530
+From: "AICTE Regulatory Compliance" <compliance@aicte-indla.org>
+To: faculty.member@university.edu
+Subject: URGENT: AICTE Mandatory Faculty Verification Portal Update - Immediate Action Required
+Date: Sat, 29 Aug 2026 23:30:10 +0530
+Message-ID: <849204192.aicte.compliance@aicte-indla.org>
+Authentication-Results: institutional-gateway.edu; spf=fail smtp.mailfrom=aicte-indla.org; dkim=fail; dmarc=fail
+Content-Type: text/plain; charset=UTF-8
+
+Dear Faculty Member,
+
+The AICTE regulatory compliance portal requires urgent re-authentication of your institutional biometric credentials before midnight today. Failure to verify your account will result in academic clearance de-listing and salary freeze.
+
+Click here to verify your credentials immediately: http://194.26.29.112/login/aicte-verify.php
+
+Regards,
+Compliance Division, AICTE

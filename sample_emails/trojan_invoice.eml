@@ -1,0 +1,25 @@
+Received: from mail.customs-clearance-dispatch.ru (unknown [185.220.101.5])
+    by mx.institutional-gateway.edu with ESMTP id 39201;
+    Sat, 29 Aug 2026 22:50:00 +0530
+From: "Customs Billing Department" <billing@customs-clearance-dispatch.ru>
+To: procurement@university.edu
+Subject: Overdue Customs Tax Invoice INV-2026-88392
+Date: Sat, 29 Aug 2026 22:49:15 +0530
+Message-ID: <inv88392@customs-clearance-dispatch.ru>
+Authentication-Results: institutional-gateway.edu; spf=fail; dkim=fail; dmarc=fail
+Content-Type: multipart/mixed; boundary="====BOUNDARY_MALWARE===="
+
+--====BOUNDARY_MALWARE====
+Content-Type: text/plain; charset=UTF-8
+
+Dear Customer,
+
+Your international shipment has been held at customs terminal. Please execute the enclosed document viewer utility (Invoice_Details_Signed.pdf.exe) to review and sign the clearance tax invoice.
+
+--====BOUNDARY_MALWARE====
+Content-Type: application/x-msdownload; name="Invoice_Details_Signed.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_Details_Signed.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+--====BOUNDARY_MALWARE====--

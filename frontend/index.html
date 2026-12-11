@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadLen AI - Email Threat Detection, Geolocation & Forensic Intelligence</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Leaflet CSS & JS for Cyber World Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Custom Cyber Styling -->
+  <link rel="stylesheet" href="/static/css/style.css?v=2.5" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-black">
+  
+  <!-- Top Navigation / Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="p-2 bg-gradient-to-tr from-cyan-600 to-blue-600 rounded-lg shadow-lg shadow-cyan-500/20">
+          <i data-lucide="shield-alert" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+              ThreadLen AI
+            </span>
+            <span class="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-400 border border-cyan-800/60">
+              v2.0 PRO
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">Email Threat Detection, Geolocation & Forensic Intelligence Platform</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-3">
+        <button id="btn-retrain-online" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs font-semibold text-cyan-300 transition shadow">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="retrain-icon"></i>
+          <span>Sync Online Datasets & Retrain</span>
+        </button>
+        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-950/60 border border-emerald-800/40 text-emerald-400 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>SOC Shield Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+    <!-- Preset Threat Demos Banner -->
+    <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 backdrop-blur shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Quick Test Scenarios (1-Click Attack Demos)</h2>
+        </div>
+        <span class="text-xs text-slate-400">Select a real-world scenario to simulate instant forensic audit</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="preset-buttons-container">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+
+    <!-- Email Input & Ingestion Area -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-12 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 shadow-2xl backdrop-blur">
+        
+        <!-- Tabs Header -->
+        <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-4 gap-3">
+          <div class="flex space-x-2">
+            <button id="tab-btn-raw" class="tab-btn active px-4 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 bg-cyan-950/80 text-cyan-400 border border-cyan-700/60">
+              <i data-lucide="code" class="w-4 h-4"></i>
+              <span>Raw Headers + Body / EML</span>
+            </button>
+            <button id="tab-btn-upload" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-transparent">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+              <span>Upload File / Email Screenshot (.PNG, .JPG, .EML)</span>
+            </button>
+            <button id="tab-btn-fields" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-transparent">
+              <i data-lucide="form-input" class="w-4 h-4"></i>
+              <span>Structured Form</span>
+            </button>
+          </div>
+          <div class="text-xs text-slate-500 flex items-center space-x-1">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            <span>Supports MIME, DKIM/SPF headers, raw SMTP logs, and suspicious attachments</span>
+          </div>
+        </div>
+
+        <!-- Tab 1: Raw Email Content -->
+        <div id="tab-content-raw" class="tab-pane space-y-3">
+          <div class="relative">
+            <textarea id="raw-email-input" rows="7" class="w-full bg-slate-950/90 border border-slate-800 focus:border-cyan-500 rounded-xl p-4 text-xs font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 resize-y" placeholder="Paste full RFC 822 email message (Received headers, From, To, Subject, and Body)..."></textarea>
+            <button id="btn-clear-input" class="absolute top-3 right-3 text-slate-500 hover:text-slate-300 text-xs px-2 py-1 rounded bg-slate-800/80">Clear</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: File Upload -->
+        <div id="tab-content-upload" class="tab-pane hidden">
+          <div id="drop-zone" class="border-2 border-dashed border-slate-700 hover:border-cyan-500/80 rounded-xl p-8 text-center bg-slate-950/40 hover:bg-cyan-950/10 transition cursor-pointer flex flex-col items-center justify-center space-y-3">
+            <i data-lucide="file-up" class="w-10 h-10 text-cyan-400 animate-bounce"></i>
+            <div>
+              <p class="text-sm font-semibold text-slate-200">Drag & drop an <span class="text-cyan-400 font-bold">Email Screenshot (.png/.jpg)</span> or <span class="text-cyan-400 font-bold">.eml file</span> here</p>
+              <p class="text-xs text-slate-500 mt-1">or click to browse from local computer</p>
+            </div>
+            <input type="file" id="file-input" accept=".eml,.msg,.txt,.png,.jpg,.jpeg" class="hidden" />
+            <div id="selected-file-name" class="text-xs font-mono text-cyan-300 font-medium hidden"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Structured Form -->
+        <div id="tab-content-fields" class="tab-pane hidden grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Sender Email Address (From)</label>
+            <input type="text" id="field-sender" class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-2 text-xs font-mono text-slate-200" placeholder="e.g. director.office@gmail.com" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Subject Line</label>
+            <input type="text" id="field-subject" class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-lg px-3 py-2 text-xs text-slate-200" placeholder="e.g. Urgent Wire Transfer Request" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-medium text-slate-400 mb-1">Email Body Content</label>
+            <textarea id="field-body" rows="4" class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-lg p-3 text-xs text-slate-200" placeholder="Type or paste the message body here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center space-x-2 text-xs text-slate-400">
+            <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+            <span>Multi-Vector AI Classifier + GeoIP Tracer + SPF/DKIM/DMARC Evaluator</span>
+          </div>
+          <button id="btn-analyze-now" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-cyan-500/25 flex items-center space-x-2 transition transform active:scale-95">
+            <i data-lucide="scan-eye" class="w-4 h-4"></i>
+            <span>EXECUTE FORENSIC AUDIT</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Live Results Section (Hidden initially, shown after analysis) -->
+    <div id="results-wrapper" class="space-y-6">
+
+      <!-- Row 1: Executive Threat Overview & Score Gauges -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Card 1: Unified Threat Score Gauge -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Threat Risk Score</span>
+            <i data-lucide="gauge" class="w-4 h-4 text-cyan-400"></i>
+          </div>
+          <div class="flex items-center justify-center my-2">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <canvas id="gauge-canvas" width="128" height="128"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="metric-score-num" class="text-3xl font-black text-red-500 tracking-tight">86.2</span>
+                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-widest">/ 100</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-center">
+            <span id="metric-severity-badge" class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-red-950/90 text-red-400 border border-red-800">
+              CRITICAL ATTACK
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 2: AI Primary Classification -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">AI Threat Category</span>
+            <i data-lucide="brain-circuit" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <div>
+            <div id="metric-ai-class" class="text-2xl font-black text-white tracking-wide mb-1">
+              Phishing Attack
+            </div>
+            <p id="metric-ai-prob" class="text-xs text-slate-400 font-mono">
+              Model Confidence: <span class="text-cyan-400 font-bold">99.2%</span>
+            </p>
+          </div>
+          <div class="space-y-1.5 pt-3 border-t border-slate-800/80 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Phishing Risk:</span>
+              <span id="prob-phish" class="font-mono text-slate-200">99.2%</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>BEC / Fraud Risk:</span>
+              <span id="prob-bec" class="font-mono text-slate-200">0.5%</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Malware Dropper:</span>
+              <span id="prob-malware" class="font-mono text-slate-200">0.2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Sender Authentication & Spoofing -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Authentication & Spoofing</span>
+            <i data-lucide="fingerprint" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center my-1">
+            <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">SPF</div>
+              <div id="auth-spf-badge" class="text-xs font-black mt-1 text-red-400">FAIL</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">DKIM</div>
+              <div id="auth-dkim-badge" class="text-xs font-black mt-1 text-red-400">FAIL</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-950/80 border border-slate-800">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">DMARC</div>
+              <div id="auth-dmarc-badge" class="text-xs font-black mt-1 text-red-400">FAIL</div>
+            </div>
+          </div>
+          <div id="typosquat-box" class="p-2.5 rounded-lg bg-red-950/40 border border-red-800/60 text-xs">
+            <div class="flex items-center space-x-1 text-red-400 font-bold">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              <span>Typosquatting Detected</span>
+            </div>
+            <p id="typosquat-detail" class="text-[11px] text-slate-300 mt-0.5">Target: aicte-india.org</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Origin Infrastructure & Geolocation -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Origin IP & Location</span>
+            <i data-lucide="globe" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">True Originating IP:</div>
+            <div id="origin-ip-val" class="text-lg font-black font-mono text-cyan-400 tracking-wider">
+              194.26.29.112
+            </div>
+            <div id="origin-geo-val" class="text-xs font-semibold text-slate-200 mt-1 flex items-center space-x-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-400"></i>
+              <span>Moscow, Russia</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 truncate">
+            ISP: <span id="origin-isp-val" class="text-slate-300 font-mono">Bulletproof Hosting Cluster</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Interactive Cyber World Map (GeoLocation Hop Tracer) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center space-x-3">
+            <div class="p-2 rounded-lg bg-cyan-950 border border-cyan-800 text-cyan-400">
+              <i data-lucide="map" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200">Interactive Geolocation & Network Hop Journey</h3>
+              <p class="text-xs text-slate-400">Physical route of email packets traced across global SMTP relay servers</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="flex items-center space-x-1 px-2.5 py-1 rounded bg-red-950/70 border border-red-800 text-red-400 font-medium">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <span>Attacker Origin</span>
+            </span>
+            <span class="flex items-center space-x-1 px-2.5 py-1 rounded bg-emerald-950/70 border border-emerald-800 text-emerald-400 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Target Gateway</span>
+            </span>
+          </div>
+        </div>
+        
+        <!-- Map Canvas Container -->
+        <div id="cyber-map" class="w-full h-80 rounded-xl border border-slate-800 bg-slate-950 z-10"></div>
+        
+        <!-- Hop Journey Timeline -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="hop-timeline-container">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Row 3: Explainable AI (XAI) & Suspicious Trigger Token Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: XAI Live Message Viewer with Highlights -->
+        <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200">Explainable AI (XAI) Evidence Inspector</h3>
+            </div>
+            <span class="text-xs text-cyan-400 font-mono px-2 py-0.5 rounded bg-cyan-950 border border-cyan-800">
+              Tokens Highlighted
+            </span>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="text-xs text-slate-400">
+              Subject: <span id="xai-subject-view" class="text-slate-200 font-semibold">...</span>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 leading-relaxed max-h-64 overflow-y-auto whitespace-pre-wrap" id="xai-body-view">
+              <!-- Highlighted text injected here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Detected Evidence & Psychological Vectors -->
+        <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center space-x-2 mb-4 border-b border-slate-800 pb-3">
+              <i data-lucide="list-checks" class="w-4 h-4 text-amber-400"></i>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200">Detected Threat Indicators</h3>
+            </div>
+            <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1" id="xai-token-list">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Component Score Breakdown -->
+          <div class="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>AI NLP Model Weight (40%):</span>
+              <span id="score-ai-weight" class="font-mono text-cyan-400 font-bold">39.7</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Auth & Spoofing Weight (30%):</span>
+              <span id="score-auth-weight" class="font-mono text-red-400 font-bold">25.5</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>URL / Threat Intel Weight (20%):</span>
+              <span id="score-url-weight" class="font-mono text-amber-400 font-bold">16.0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 4: URL Scanner & Attachment Weaponization Matrix -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="link" class="w-4 h-4 text-cyan-400"></i>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200">Extracted Hyperlinks & Attachment Sandbox</h3>
+          </div>
+          <span class="text-xs text-slate-400" id="intel-count-badge">0 URLs | 0 Attachments</span>
+        </div>
+        
+        <!-- URLs Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-[11px] uppercase tracking-wider text-slate-500 bg-slate-950/70 border-b border-slate-800">
+              <tr>
+                <th class="p-3">Extracted Target URL / Asset</th>
+                <th class="p-3">Resolved Host / Destination</th>
+                <th class="p-3">Risk Indicators</th>
+                <th class="p-3 text-center">Threat Score</th>
+                <th class="p-3 text-right">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="url-table-body" class="divide-y divide-slate-800/60 font-mono">
+              <!-- Injected via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Row 5: Actionable Incident Response & Forensic Dossier Export -->
+      <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 border border-cyan-900/50 rounded-2xl p-5 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center space-x-2 text-cyan-400 font-bold text-sm mb-1">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span>Actionable Incident Response Hub</span>
+          </div>
+          <p class="text-xs text-slate-400" id="actions-summary-text">Recommended SOC playbook actions automatically generated based on forensic audit.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-quarantine" class="px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-red-600/20 transition active:scale-95">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Quarantine Email</span>
+          </button>
+          <button id="btn-block-sender" class="px-4 py-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-amber-600/20 transition active:scale-95">
+            <i data-lucide="shield-ban" class="w-3.5 h-3.5"></i>
+            <span>Block Sender MX</span>
+          </button>
+          <button id="btn-export-dossier" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-black text-xs flex items-center space-x-1.5 shadow-lg shadow-cyan-500/25 transition active:scale-95">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export Forensic Dossier (JSON / Print)</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>ThreadLen AI — AI-Powered Email Threat Detection, Geolocation & Forensic Intelligence Platform</div>
+      <div class="text-cyan-400/80 font-mono">SIH 2026 Edition | Enterprise Cyber Forensics</div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center space-x-2 px-4 py-3 rounded-xl bg-slate-900 border text-xs font-semibold shadow-2xl">
+    <i data-lucide="info" class="w-4 h-4" id="toast-icon"></i>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/map.js?v=2.5"></script>
+  <script src="/static/js/charts.js?v=2.5"></script>
+  <script src="/static/js/app.js?v=2.5"></script>
+</body>
+</html>
